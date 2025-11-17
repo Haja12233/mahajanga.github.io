@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahajanga - La Perle du Nord-Ouest</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables et styles généraux */
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --accent: #fbbc05;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --text: #5f6368;
+            --white: #ffffff;
+            --shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+            --transition: all 0.3s ease;
+            --radius: 15px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(26, 115, 232, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(26, 115, 232, 0.4);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+        }
+
+        .section-title h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Navbar (Effet Glassmorphism) */
+        .navbar {
+            background-color: transparent;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 10px 0;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            padding: 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .navbar.scrolled .nav-container {
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+        
+        .navbar:not(.scrolled) .nav-container {
+            padding: 0;
+        }
+        
+        .nav-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            color: var(--dark);
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-left: 30px;
+        }
+
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transition: var(--transition);
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--dark);
+            transition: var(--transition);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('https://madagascar-tourisme.com/wp-content/uploads/2024/07/Majunga-en-fete-un-evenement-touristique-a-ne-pas-rater-dans-la-cite-des-fleurs.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* -- SUPPRIMÉ : .main-logo et @keyframes float ont été retirés */
+
+        header h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        header p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--white);
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--white);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+
+        /* Section Introduction */
+        #introduction {
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .intro-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .intro-text {
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+        }
+
+        /* -- CHANGÉ : Grille "Matrice" plus compacte */
+        .tourist-attractions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Taille min réduite */
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .attraction {
+            background: var(--light);
+            padding: 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .attraction:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* -- CHANGÉ : Taille d'icône réduite */
+        .attraction i {
+            font-size: 2rem; 
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* -- CHANGÉ : Taille de police réduite */
+        .attraction h4 {
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+        
+        /* -- CHANGÉ : Taille de police réduite */
+        .attraction p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .intro-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .intro-image:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .intro-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Section Lieux Populaires */
+        #popular-places {
+            background-color: var(--light);
+        }
+
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.3) 20%, rgba(0, 0, 0, 0.9));
+            color: var(--white);
+            padding: 40px;
+        }
+
+        .slide-content h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10;
+            box-shadow: var(--shadow);
+        }
+
+        .carousel-arrow:hover {
+            background: var(--white);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-arrow.prev {
+            left: 20px;
+        }
+
+        .carousel-arrow.next {
+            right: 20px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            margin: 0 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel-dot.active {
+            background: var(--white);
+            transform: scale(1.2);
+        }
+
+        /* Section Caractéristiques Uniques */
+        #unique-features {
+            background-color: var(--white);
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-image {
+            transform: scale(1.05);
+        }
+
+        .feature-content {
+            padding: 25px;
+        }
+
+        .feature-content h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* Section FAQ */
+        #faq {
+            background-color: var(--light);
+        }
+
+        .faq-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .faq-item {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            padding: 25px;
+            background: var(--white);
+            color: var(--dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            border-bottom: 1px solid var(--light);
+        }
+
+        .faq-question:hover {
+            background: var(--light);
+        }
+
+        .faq-question h3 {
+            margin: 0;
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+        
+        .faq-question i {
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-question.active i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+        }
+
+        .faq-answer.active {
+            padding: 25px;
+            max-height: 500px;
+        }
+
+        /* Section Contact */
+        #contact {
+            background-color: var(--white);
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-details h4 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        #form-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        #form-message.success {
+            display: block;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark), #000);
+            color: var(--white);
+            padding: 80px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a i {
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .carousel-slide img {
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                gap: 0;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: var(--transition);
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 30px 0;
+                border-top: 1px solid #eee;
+            }
+            
+            .navbar.scrolled .nav-menu {
+                top: 80px;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                margin: 15px 0;
+            }
+
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            header p {
+                font-size: 1.2rem;
+            }
+            
+            .carousel-slide img {
+                height: 350px;
+            }
+            
+            .features-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .faq-matrix {
+                grid-template-columns: 1fr;
+            }
+            
+            .carousel-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 70px 0;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .carousel-slide img {
+                height: 300px;
+            }
+            
+            .slide-content {
+                padding: 25px;
+            }
+            
+            .slide-content h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <div class="logo">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMJruOHOswPz2Av2eS2P79OhOL_CGtDdG5Jg&s" alt="Logo Mahajanga">
+                </div>
+                <div class="logo-text">MAHAJANGA</div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#introduction" class="nav-link">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#popular-places" class="nav-link">Lieux Populaires</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#unique-features" class="nav-link">Caractéristiques</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#faq" class="nav-link">FAQ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <h1>MAHAJANGA</h1>
+        <p>La Perle du Nord-Ouest de Madagascar</p>
+        <a href="#introduction" class="btn">Découvrir</a>
+        <a href="#introduction" class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </header>
+
+    <section id="introduction">
+        <div class="container">
+            <div class="section-title">
+                <h2>Bienvenue à Mahajanga</h2>
+            </div>
+            <div class="intro-content">
+                <div class="intro-text">
+                    <p>Mahajanga, également connue sous le nom de Majunga, est une ville portuaire située sur la côte nord-ouest de Madagascar. C'est la capitale de la région Boeny et l'un des plus importants ports du pays.</p>
+                    <p>La ville est réputée pour son climat chaud et sec, ses plages de sable blanc, son célèbre baobab sacré et son ambiance multiculturelle unique, mélange d'influences malgaches, comoriennes, indiennes et arabes.</p>
+                    <p>Avec son riche patrimoine historique et ses paysages à couper le souffle, Mahajanga attire chaque année des milliers de visiteurs venus découvrir ses trésors naturels et culturels.</p>
+                    
+                    <div class="tourist-attractions">
+                        <div class="attraction fade-in-up">
+                            <i class="fas fa-sun"></i>
+                            <h4>Climat Ensoleillé</h4>
+                            <p>Profitez de plus de 300 jours de soleil par an</p>
+                        </div>
+                        <div class="attraction fade-in-up">
+                            <i class="fas fa-umbrella-beach"></i>
+                            <h4>Plages Magnifiques</h4>
+                            <p>Des kilomètres de plages de sable blanc immaculé</p>
+                        </div>
+                        <div class="attraction fade-in-up">
+                            <i class="fas fa-utensils"></i>
+                            <h4>Cuisine Unique</h4>
+                            <p>Découvrez une gastronomie aux saveurs exotiques</p>
+                        </div>
+                        <div class="attraction fade-in-up">
+                            <i class="fas fa-tree"></i>
+                            <h4>Nature Préservée</h4>
+                            <p>Explorez des sites naturels uniques et préservés</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="intro-image fade-in-up">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9_JaF6suEe2dhcxSpQfP9DriaOGlHMl83n-g9NbbvSAhJxLvSwnWFutLgD5EsQdsKzqk&usqp=CAU" alt="Vue de Mahajanga">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="popular-places">
+        <div class="container">
+            <div class="section-title">
+                <h2>Lieux Populaires</h2>
+            </div>
+            <div class="carousel">
+                <div class="carousel-container">
+                    <div class="carousel-slide">
+                        <img src="https://www.cocolodgemajunga-madagascar.com/wp-content/uploads/2025/06/Baobad.jpeg" alt="Baobab Sacré">
+                        <div class="slide-content">
+                            <h3>Le Baobab Sacré</h3>
+                            <p>Ce baobab majestueux vieux de plus de 700 ans est un symbole de la ville et un lieu de pèlerinage.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwUfzY91lIzReKOBdNpUhJRtuJgDEPQPhWf3SCzyzU6cQpeEkpFvq-NL2J3sIdPQAA5ww&usqp=CAU" alt="Plage de Mahajanga">
+                        <div class="slide-content">
+                            <h3>La Grande Plage</h3>
+                            <p>Une étendue de sable blanc de plusieurs kilomètres, idéale pour les promenades et les bains de soleil.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5uOirRBaY3xb20xbXxgoceRkT-prS6aPGwO1g8tStmISG7ke7KYIRTm5qvwB5ipwth00TJN_-PA7O4lg_664aitkr_DQ1yAuF3KYM9A9OHy5sg0OQH_xYqe989COfcN1ViuzMV2KrWqO4sFhyiULyAzUbrE2ZTqUkPYhhDaa9yDz_zMUe4C0GupWr2WxV/s720/la%20cre%CC%82te%20fait%20le%20renom%20du%20Cirque%20rouge.jpg" alt="Cirque Rouge">
+                        <div class="slide-content">
+                            <h3>Le Cirque Rouge</h3>
+                            <p>Formations géologiques aux couleurs ocre et rouge, offrant un paysage spectaculaire.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIa8X519yJ6ni8AjTBIkvbThg0A8CgtRco3hct5uR996g9EthqgAZsWrBlpeJPospMWBziXNJa36QV_sFFsFQoRQms2DbgYZBIwMyTxq5S6rHWxaQWXF4WPuCuEhuJuUDydjApRbd0e6XhygN6ZgQlW6fXSTPWg9CXlL6Gwt7WQd6QB815PoYuMj24_qRf/w1200-h675-p-k-no-nu/Les%20travaux%20de%20zonage%20au%20port%20de%20Mahajanga%20de%CC%81buteront%20biento%CC%82t.jpg" alt="Vieux Port">
+                        <div class="slide-content">
+                            <h3>Le Vieux Port</h3>
+                            <p>Centre historique de la ville avec son architecture coloniale et son animation caractéristique.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://storage.canalblog.com/83/29/1080349/82658591_o.jpg" alt="Marché de Mahajanga">
+                        <div class="slide-content">
+                            <h3>Marché Coloré</h3>
+                            <p>Découvrez les saveurs et les couleurs du marché local, un véritable régal pour les sens.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://voyageavecnous.com/wp-content/uploads/2017/07/20170717-RN4-ROUTE-DE-LANKARAFANTSIKA-MADAGASCAR-23-1024x553-1.webp" alt="Paysage côtier">
+                        <div class="slide-content">
+                            <h3>Côtes Sauvages</h3>
+                            <p>Des paysages côtiers spectaculaires où la mer rencontre des falaises impressionnantes.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4QpxtQ8R7EjIgDPTwcq_EYz9VS8H0TRC6nFJHM9uU57S7ijhp3EDJgm4iDS0QRrCzm0s&usqp=CAU" alt="Forêt">
+                        <div class="slide-content">
+                            <h3>Forêts Tropicales</h3>
+                            <p>Explorez les forêts environnantes riches en biodiversité et en paysages verdoyants.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdnJGLYmvM-CVJBNOvhPTI-xyVJJqnxsedPw&s" alt="Coucher de soleil">
+                        <div class="slide-content">
+                            <h3>Sunsets Magiques</h3>
+                            <p>Admirez des couchers de soleil spectaculaires qui peignent le ciel de couleurs vibrantes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-arrow prev">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="carousel-arrow next">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="carousel-dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="unique-features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ce qui rend Mahajanga unique</h2>
+            </div>
+            <div class="features-container">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSl_kKGaNa6NS-FDotmeprQi_OHqSJllkCP_CfNDVHksMDElpOCc3WOTjnz6wVEQRlzaeQ&usqp=CAU');"></div>
+                    <div class="feature-content">
+                        <h3>Baobab Sacré</h3>
+                        <p>Un arbre millénaire au cœur de la ville, lieu de pèlerinage et de cérémonies traditionnelles.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcSpIfJxjraal1QTSyJ0zKvBYosKou7JjlIw&s');"></div>
+                    <div class="feature-content">
+                        <h3>Plages Immenses</h3>
+                        <p>Des kilomètres de plages de sable blanc bordées de filaos, idéales pour la détente.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGCRxG5h6NDlQvud55uhvIw1k1CyPFMHHJoQ&s');"></div>
+                    <div class="feature-content">
+                        <h3>Fruits de Mer</h3>
+                        <p>Une gastronomie riche en produits de la mer, frais et savoureux.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSRAuQbXxmXLHiZ9iJEW05WCIklMf-W8Hc8ol_y1VInMwokSbDNiyDTjToQ0NL1ZJdTH4&usqp=CAU');"></div>
+                    <div class="feature-content">
+                        <h3>Climat Ensoleillé</h3>
+                        <p>Un ensoleillement exceptionnel presque toute l'année.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRq5w_oNc8KMKkaDg6-CmbuGYCtd8kOXqQ1g&s');"></div>
+                    <div class="feature-content">
+                        <h3>Baie Magnifique</h3>
+                        <p>Une baie protégée aux eaux calmes et turquoises.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-image" style="background-image: url('https://i.servimg.com/u/f58/13/83/95/71/tm/1309.jpg');"></div>
+                    <div class="feature-content">
+                        <h3>Histoire Riche</h3>
+                        <p>Un passé colonial et multiculturel qui a façonné son identité unique.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDWaWEETPZn2y9SQwCKPUDtxls7dwTBnpgGg&s');"></div>
+                    <div class="feature-content">
+                        <h3>Diversité Culturelle</h3>
+                        <p>Une population métissée aux origines malgaches, comoriennes, indiennes et arabes.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-image" style="background-image: url('https://lh3.googleusercontent.com/proxy/-6_IT4sDuVN_M4SGg_blD5xgZGaTINQMmDJGNpWV0V3PUxJrYwJUg-9XWPQo0d1N580Rh-rgwfgSrBOx2qdZIVPbm6vKyfqobdYRi-7bjWSxxN_8saWiQB2lfDSlY-vNw7pyRbJWZvNe1w');"></div>
+                    <div class="feature-content">
+                        <h3>Port Animé</h3>
+                        <p>Un port commercial et de pêche très actif, cœur économique de la région.</p>
+                    </div>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF4F04dlxGO_sBGIqrMxOS3Ntt3L_ttlWwTA&s');"></div>
+                    <div class="feature-content">
+                        <h3>Paysages Variés</h3>
+                        <p>De la mer aux collines arides, en passant par les formations géologiques uniques.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Questions Fréquentes</h2>
+            </div>
+            <div class="faq-matrix">
+                <div class="faq-item fade-in-up">
+                    <div class="faq-question">
+                        <h3>Quelle est la meilleure période pour visiter Mahajanga?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>La meilleure période pour visiter Mahajanga est pendant la saison sèche, d'avril à novembre. Les températures sont agréables et les précipitations minimales.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in-up">
+                    <div class="faq-question">
+                        <h3>Comment se déplacer dans la ville?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Les principaux moyens de transport sont les taxis-brousse, les pousse-pousse et les taxis. Pour plus de confort, vous pouvez également louer une voiture.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in-up">
+                    <div class="faq-question">
+                        <h3>Quelles sont les spécialités culinaires de Mahajanga?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ne manquez pas les fruits de mer frais, le romazava (ragoût malgache), et les brochettes de zébu. Les fruits tropicaux comme les mangues et les litchis sont également délicieux.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in-up">
+                    <div class="faq-question">
+                        <h3>Y a-t-il des sites naturels à proximité?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Oui, vous pouvez visiter le Parc National d'Ankarafantsika, la Réserve Naturelle Intégrale du Tsingy de Namoroka, et les grottes d'Anjohibe.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in-up">
+                    <div class="faq-question">
+                        <h3>Quels sont les hébergements disponibles?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Mahajanga propose une gamme d'hébergements allant des hôtels de luxe aux guesthouses économiques, en passant par les bungalows en bord de mer.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in-up">
+                    <div class="faq-question">
+                        <h3>La ville est-elle sûre pour les touristes?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Mahajanga est généralement considérée comme sûre pour les touristes. Comme partout, il est recommandé de prendre des précautions de base, surtout la nuit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contactez-nous</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Informations de contact</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Adresse</h4>
+                            <p>Office du Tourisme de Mahajanga<br>Rue de France, Mahajanga 401<br>Madagascar</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Téléphone</h4>
+                            <p>+261 20 62 233 10</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>info@tourisme-mahajanga.mg</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Heures d'ouverture</h4>
+                            <p>Lundi - Vendredi: 8h00 - 17h00<br>Samedi: 8h00 - 12h00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Envoyez-nous un message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nom complet</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Sujet</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Envoyer le message</button>
+                        <div id="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>À propos de Mahajanga</h3>
+                    <p>Mahajanga est une ville portuaire unique située sur la côte nord-ouest de Madagascar, réputée pour son baobab sacré, ses plages immenses et son riche patrimoine culturel.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#introduction"><i class="fas fa-chevron-right"></i> Introduction</a></li>
+                        <li><a href="#popular-places"><i class="fas fa-chevron-right"></i> Lieux populaires</a></li>
+                        <li><a href="#unique-features"><i class="fas fa-chevron-right"></i> Caractéristiques uniques</a></li>
+                        <li><a href="#faq"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Informations utiles</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Hébergements</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Restaurants</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Activités</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Transport</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Événements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Abonnez-vous à notre newsletter pour recevoir les dernières actualités sur Mahajanga.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" placeholder="Votre email" required>
+                        </div>
+                        <button type="submit" class="btn">S'abonner</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Mahajanga Tourisme. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Menu hamburger
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            // Fermer le menu en cliquant sur un lien
+            document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }));
+
+            // Changement de style de la navbar au scroll
+            const nav = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+
+            // Carousel pour la section des lieux populaires
+            const carouselContainer = document.querySelector('.carousel-container');
+            if (carouselContainer) {
+                const slides = document.querySelectorAll('.carousel-slide');
+                const prevArrow = document.querySelector('.carousel-arrow.prev');
+                const nextArrow = document.querySelector('.carousel-arrow.next');
+                const dotsContainer = document.querySelector('.carousel-dots');
+                let currentSlide = 0;
+                const slideCount = slides.length;
+                let autoSlideInterval;
+                let dots = [];
+
+                if (dotsContainer) {
+                    for (let i = 0; i < slideCount; i++) {
+                        const dot = document.createElement('div');
+                        dot.classList.add('carousel-dot');
+                        dot.addEventListener('click', () => {
+                            goToSlide(i);
+                            resetAutoSlide();
+                        });
+                        dotsContainer.appendChild(dot);
+                        dots.push(dot);
+                    }
+                }
+                
+                function updateDots() {
+                    if (dotsContainer) {
+                        dots.forEach((dot, index) => {
+                            if (index === currentSlide) {
+                                dot.classList.add('active');
+                            } else {
+                                dot.classList.remove('active');
+                            }
+                        });
+                    }
+                }
+
+                function goToSlide(index) {
+                    carouselContainer.style.transform = `translateX(-${index * 100}%)`;
+                    currentSlide = index;
+                    updateDots();
+                }
+                
+                updateDots();
+
+                prevArrow.addEventListener('click', () => {
+                    currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+                    goToSlide(currentSlide);
+                    resetAutoSlide();
+                });
+
+                nextArrow.addEventListener('click', () => {
+                    currentSlide = (currentSlide + 1) % slideCount;
+                    goToSlide(currentSlide);
+                    resetAutoSlide();
+                });
+
+                function startAutoSlide() {
+                    autoSlideInterval = setInterval(() => {
+                        currentSlide = (currentSlide + 1) % slideCount;
+                        goToSlide(currentSlide);
+                    }, 5000);
+                }
+
+                function resetAutoSlide() {
+                    clearInterval(autoSlideInterval);
+                    startAutoSlide();
+                }
+
+                startAutoSlide();
+            }
+
+            // FAQ - Ouverture/fermeture des questions
+            // CETTE FONCTION FAIT DEJA CE QUE VOUS AVEZ DEMANDE (UNE SEULE OUVERTURE)
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    const isActive = answer.classList.contains('active');
+                    
+                    // Étape 1 : Fermer toutes les réponses
+                    document.querySelectorAll('.faq-answer').forEach(ans => {
+                        ans.classList.remove('active');
+                    });
+                    document.querySelectorAll('.faq-question').forEach(q => {
+                        q.classList.remove('active');
+                    });
+                    
+                    // Étape 2 : Ouvrir la réponse sélectionnée SI elle n'était pas active
+                    if (!isActive) {
+                        answer.classList.add('active');
+                        question.classList.add('active');
+                    }
+                });
+            });
+
+            // Formulaire de contact
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const formMessage = document.getElementById('form-message');
+                    formMessage.textContent = 'Merci ! Votre message a été envoyé avec succès.';
+                    formMessage.className = 'success';
+                    
+                    contactForm.reset();
+                    
+                    setTimeout(() => {
+                        formMessage.style.display = 'none';
+                        formMessage.className = '';
+                    }, 5000);
+                });
+            }
+
+            // Animations au défilement avec IntersectionObserver
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(observerCallback, observerOptions);
+            const scrollElements = document.querySelectorAll('.fade-in-up');
+            scrollElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
